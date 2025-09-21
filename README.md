@@ -1,70 +1,115 @@
-# Getting Started with Create React App
+# Hashtune Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React frontend application for the Hashtune Instagram content generator. This application allows users to input hashtags and Instagram profiles, scrape trending data, and generate AI-powered post ideas.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Input Forms**: Clean, user-friendly forms for entering hashtags and Instagram profiles
+- **Real-time Loading**: Beautiful loading animations during data scraping
+- **Markdown Rendering**: Rich display of generated post ideas with syntax highlighting
+- **Responsive Design**: Works seamlessly on desktop and mobile devices
+- **Error Handling**: Comprehensive error handling with user-friendly messages
 
-### `npm start`
+## Prerequisites
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Node.js (version 14 or higher)
+- npm or yarn
+- Backend server running on `http://localhost:5000`
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Installation
 
-### `npm test`
+1. Navigate to the project directory:
+   ```bash
+   cd hashtune-frontend
+   ```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-### `npm run build`
+3. Start the development server:
+   ```bash
+   npm start
+   ```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+4. Open your browser and navigate to `http://localhost:3000`
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Usage
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. **Enter Data**: Input hashtags (without #) and/or Instagram usernames (without @) separated by commas
+2. **Start Scraping**: Click "Start Scraping" to begin data collection
+3. **Wait for Completion**: The app will show a loading animation during scraping
+4. **Generate Ideas**: Once scraping is complete, click "Generate Post Ideas"
+5. **View Results**: Browse through the AI-generated post ideas and scripts
 
-### `npm run eject`
+## API Endpoints
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+The frontend communicates with the following backend endpoints:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- `POST /scrape-hashtags` - Scrape hashtag data
+- `POST /scrape-posts` - Scrape profile data  
+- `POST /scrape-hashtags-and-posts` - Scrape both hashtags and profiles
+- `POST /get-post-ideas` - Generate post ideas from scraped data
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Project Structure
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```
+src/
+├── components/
+│   ├── InputForm.js          # Input form component
+│   ├── InputForm.css         # Input form styles
+│   ├── Loader.js             # Loading animation component
+│   ├── Loader.css            # Loader styles
+│   ├── ResultsDisplay.js     # Results display component
+│   └── ResultsDisplay.css    # Results display styles
+├── services/
+│   └── api.js                # API service functions
+├── App.js                    # Main application component
+├── App.css                   # Main application styles
+└── index.js                  # Application entry point
+```
 
-## Learn More
+## Technologies Used
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- **React** - Frontend framework
+- **Axios** - HTTP client for API calls
+- **React Markdown** - Markdown rendering
+- **React Syntax Highlighter** - Code syntax highlighting
+- **CSS3** - Styling with modern features
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Development
 
-### Code Splitting
+To run the application in development mode:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```bash
+npm start
+```
 
-### Analyzing the Bundle Size
+To build for production:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```bash
+npm run build
+```
 
-### Making a Progressive Web App
+## Configuration
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+The API base URL is configured in `src/services/api.js`. Update the `API_BASE_URL` constant to match your backend server URL if different from `http://localhost:5000`.
 
-### Advanced Configuration
+## Troubleshooting
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+- **Connection Issues**: Ensure the backend server is running on the correct port
+- **CORS Errors**: Make sure your backend has CORS enabled for the frontend domain
+- **Build Issues**: Clear node_modules and reinstall dependencies if you encounter build errors
 
-### Deployment
+## Contributing
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
 
-### `npm run build` fails to minify
+## License
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This project is part of the Hashtune application suite.
