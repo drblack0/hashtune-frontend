@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const API_BASE_URL = process.env.NODE_ENV === 'production' 
-  ? '/api'  // Use nginx proxy in production
+  ? process.env.REACT_APP_API_URL || '/api'  // Use environment variable or nginx proxy
   : 'http://127.0.0.1:5000'; // Direct connection in development
 
 const api = axios.create({

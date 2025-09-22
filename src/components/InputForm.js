@@ -68,3 +68,4 @@ const InputForm = ({ onScrape, isLoading }) => {
 
 export default InputForm;
 
+

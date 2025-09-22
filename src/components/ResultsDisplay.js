@@ -62,3 +62,4 @@ const ResultsDisplay = ({ postIdeas, onReset }) => {
 
 export default ResultsDisplay;
 
+
